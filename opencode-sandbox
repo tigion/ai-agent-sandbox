@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+container run --rm -it \
+  --env OPENCODE_ENV=sandbox \
+  --env OPENCODE_CONFIG=/root/.config/opencode/opencode.container.json \
+  --mount "type=bind,source=$PWD,target=/workspace" \
+  --mount "type=bind,source=$HOME/.config/opencode,target=/root/.config/opencode,readonly" \
+  --mount "type=bind,source=$HOME/.local/share/opencode-sandbox,target=/root/.local/share/opencode" \
+  --mount "type=bind,source=$HOME/.secrets/omlx,target=/root/.secrets/omlx,readonly" \
+  opencode-sandbox:latest \
+  opencode
