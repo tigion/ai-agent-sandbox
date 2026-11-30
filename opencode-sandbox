@@ -1,11 +1,75 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
+IMAGE=opencode-sandbox:latest
+
+CONTAINER_HOME=/root
+
+SOURCE_WORKSPACE=$PWD
+TARGET_WORKSPACE=/workspace
+
+SOURCE_CONFIG=$HOME/.config/opencode
+TARGET_CONFIG=$CONTAINER_HOME/.config/opencode
+
+SOURCE_CONTAINER_CONFIG=$HOME/.config/opencode/opencode.container.json
+TARGET_CONTAINER_CONFIG=$CONTAINER_HOME/.config/opencode/opencode.container.json
+
+SOURCE_DATA=$HOME/.local/share/opencode-sandbox
+TARGET_DATA=$CONTAINER_HOME/.local/share/opencode
+
+SOURCE_SECRETS=$HOME/.secrets/omlx
+TARGET_SECRETS=$CONTAINER_HOME/.secrets/omlx
+
+if ! command -v container >/dev/null; then
+  echo "Error: 'container' CLI not found." >&2
+  exit 1
+fi
+
+if [[ "$PWD" == "$HOME" || "$PWD" == "/" ]]; then
+  echo "Error: Refusing to mount '$PWD' as workspace." >&2
+  exit 1
+fi
+
+env_args=(--env OPENCODE_ENV=sandbox)
+
+if [[ ! -d "$SOURCE_CONFIG" ]]; then
+  echo "Error: Config directory '$SOURCE_CONFIG' does not exist." >&2
+  exit 1
+fi
+
+if [[ -n "$SOURCE_CONTAINER_CONFIG" ]]; then
+  if [[ ! -f "$SOURCE_CONTAINER_CONFIG" ]]; then
+    echo "Error: Config file '$SOURCE_CONTAINER_CONFIG' does not exist." >&2
+    exit 1
+  fi
+
+  env_args+=(--env "OPENCODE_CONFIG=$TARGET_CONTAINER_CONFIG")
+fi
+
+mount_args=(
+  --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE"
+  --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG,readonly"
+  --mount "type=bind,source=$SOURCE_DATA,target=$TARGET_DATA"
+)
+
+if [[ -n "$SOURCE_SECRETS" ]]; then
+  if [[ ! -d "$SOURCE_SECRETS" ]]; then
+    echo "Error: Secrets directory '$SOURCE_SECRETS' does not exist." >&2
+    exit 1
+  fi
+
+  mount_args+=(--mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly")
+fi
+
+mkdir -p "$SOURCE_DATA"
+
+# TODO: Start container environment if not already running
+
 container run --rm -it \
-  --env OPENCODE_ENV=sandbox \
-  --env OPENCODE_CONFIG=/root/.config/opencode/opencode.container.json \
-  --mount "type=bind,source=$PWD,target=/workspace" \
-  --mount "type=bind,source=$HOME/.config/opencode,target=/root/.config/opencode,readonly" \
-  --mount "type=bind,source=$HOME/.local/share/opencode-sandbox,target=/root/.local/share/opencode" \
-  --mount "type=bind,source=$HOME/.secrets/omlx,target=/root/.secrets/omlx,readonly" \
-  opencode-sandbox:latest \
+  "${env_args[@]}" \
+  "${mount_args[@]}" \
+  "$IMAGE" \
   opencode
+
+# TODO: Stop container environment if it was started by this script
