@@ -26,11 +26,16 @@ if ! command -v container >/dev/null; then
   exit 1
 fi
 
-if [[ "$SOURCE_WORKSPACE" == "$HOME" || "$SOURCE_WORKSPACE" == "/" ]]; then
-  echo "Error: Refusing to mount '$SOURCE_WORKSPACE' as workspace." >&2
+workspace=$(realpath "$SOURCE_WORKSPACE")
+if [[ "$workspace" == "$(realpath "$HOME")" || "$workspace" == "/" ]]; then
+  echo "Error: Refusing to mount '$workspace' as workspace." >&2
   exit 1
 fi
 
+if [[ ! -e "$SOURCE_WORKSPACE/.git" ]]; then
+  echo "Error: '$SOURCE_WORKSPACE' is not a git repository." >&2
+  exit 1
+fi
 if [[ ! -d "$SOURCE_CONFIG" ]]; then
   echo "Error: Config directory '$SOURCE_CONFIG' does not exist." >&2
   exit 1
