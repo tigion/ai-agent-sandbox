@@ -56,4 +56,4 @@ container run --rm -it \
   --mount "type=bind,source=$SOURCE_DATA,target=$TARGET_DATA" \
   --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly" \
   "$IMAGE" \
-  opencode
+  opencode "$@"
