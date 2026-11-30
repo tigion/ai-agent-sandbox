@@ -2,11 +2,14 @@
 
 # Launch opencode inside the sandbox container, mounting
 # the workspace and needed data from the host.
+#
+# Usage: ./run.sh [args...]
+#   Any arguments are passed through to opencode.
 
 set -euo pipefail
 
-# Container image to run.
-IMAGE=opencode-sandbox:latest
+DIR=$(dirname "$(realpath "$0")")
+source "$DIR/lib.sh"
 
 # Home directory inside the container.
 CONTAINER_HOME=/root
@@ -32,12 +35,6 @@ TARGET_DATA=$CONTAINER_HOME/.local/share/opencode
 # omlx secrets (host -> container). Mounted read-only.
 SOURCE_SECRETS=$HOME/.secrets/omlx
 TARGET_SECRETS=$CONTAINER_HOME/.secrets/omlx
-
-# The 'container' CLI is required.
-if ! command -v container >/dev/null; then
-  echo "Error: 'container' CLI not found." >&2
-  exit 1
-fi
 
 # The workspace must not be the home directory or root directory.
 workspace=$(realpath "$SOURCE_WORKSPACE")
@@ -73,31 +70,9 @@ fi
 # Create the data directory if it does not exist.
 mkdir -p "$SOURCE_DATA"
 
-started_container_system=0
-
-# Stops the container system if it was started by this script.
-cleanup() {
-  if [[ "$started_container_system" == "1" ]]; then
-    echo "Stopping container system..."
-    container system stop || true
-  fi
-}
-
-# Set up a trap to clean up on exit.
-trap cleanup EXIT
-
-# Starts the container system if it is not already running.
-if ! container system status >/dev/null 2>&1; then
-  echo "Starting container system..."
-  container system start
-  started_container_system=1
-fi
-
-# Check if the container image exists.
-if ! container image inspect "$IMAGE" >/dev/null 2>&1; then
-  echo "Error: Container image '$IMAGE' not found. Please build it first." >&2
-  exit 1
-fi
+require_container_cli
+ensure_container_system
+require_container_image
 
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
