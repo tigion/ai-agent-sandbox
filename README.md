@@ -37,8 +37,8 @@ ln -s "$PWD/run.sh" ~/bin/opencode-sandbox   # ~/bin must be in your PATH
 Run from the root of a git repository:
 
 ```bash
-./run.sh              # start opencode in the sandbox
-./run.sh --continue   # arguments are passed through to opencode
+/path/to/opencode-sandbox/run.sh              # start opencode in the sandbox
+/path/to/opencode-sandbox/run.sh --continue   # arguments are passed through to opencode
 ```
 
 Or, if you created the symlink:
