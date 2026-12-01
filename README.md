@@ -1,8 +1,10 @@
 # opencode sandbox
 
 Run [opencode](https://opencode.ai) inside an isolated Linux VM using
-[Apple container](https://github.com/apple/container), plus a TUI plugin that
-shows whether opencode is running in the sandbox or directly on the host.
+[Apple container](https://github.com/apple/container).
+
+There is also a simple opencode plugin that shows whether opencode is running
+in the sandbox or directly on the host.
 
 ## Requirements
 
@@ -19,34 +21,30 @@ Build the image:
 ./build.sh --update   # rebuild without layer cache
 ```
 
-Install the plugin (opencode loads it automatically):
+Optional: Install the plugin:
 
 ```bash
 mkdir -p ~/.config/opencode/plugins
 cp -R sandbox-indicator ~/.config/opencode/plugins/
 ```
 
-Optional: make the `run.sh` available everywhere.
+Make a everywhere available symlink for `run.sh`:
 
 ```bash
-ln -s "$PWD/run.sh" ~/bin/opencode-sandbox   # ~/bin must be in your PATH
+# ~/bin must be in your PATH
+ln -s "$PWD/run.sh" ~/bin/opencode-sandbox
 ```
 
 ## Usage
 
-Run from the root of a git repository:
+Go to a project folder and run opencode in the sandbox with:
 
 ```bash
-/path/to/opencode-sandbox/run.sh              # start opencode in the sandbox
-/path/to/opencode-sandbox/run.sh --continue   # arguments are passed through to opencode
+opencode-sandbox              # start opencode in the sandbox
+opencode-sandbox --continue   # arguments are passed through to opencode
 ```
 
-Or, if you created the symlink:
-
-```bash
-opencode-sandbox
-opencode-sandbox --continue
-```
+Or direkt with `/path/to/opencode-sandbox/run.sh`.
 
 The script starts the container system if it is not running and stops it
 again afterwards, but only if it started it.
