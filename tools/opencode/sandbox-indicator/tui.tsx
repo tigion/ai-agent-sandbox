@@ -16,9 +16,10 @@ export default Plugin.define({
     const color = theme.text.feedback[state.tone].base
 
     return ui.slot({
-      append: "home.footer.status",
+      // append: "home.footer.status",
+      append: "prompt.footer.status",
       render: () => (
-        <text fg={color}>{` ${state.icon} ${state.label} `}</text>
+        <text fg={color}>{`${state.icon} ${state.label}`}</text>
       ),
     })
   },
