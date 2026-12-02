@@ -1,4 +1,4 @@
-IMAGE="localhost/opencode-sandbox:latest"
+BASE_IMAGE="localhost/ai-agent-sandbox/base:latest"
 
 is_started=0
 
@@ -34,10 +34,15 @@ stop_container_system() {
   fi
 }
 
+# Succeeds if the given image exists.
+container_image_exists() {
+  container image inspect "$1" >/dev/null 2>&1
+}
+
 # Exits with an error if the container image does not exist.
 require_container_image() {
-  if ! container image inspect "$IMAGE" >/dev/null 2>&1; then
-    echo "Error: Container image '$IMAGE' not found. Please build it first." >&2
+  if ! container_image_exists "$1"; then
+    echo "Error: Container image '$1' not found. Please build it first." >&2
     exit 1
   fi
 }
