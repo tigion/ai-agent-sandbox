@@ -1,10 +1,11 @@
-# opencode sandbox
+# ai agent sandbox
 
-Run [opencode](https://opencode.ai) inside an isolated Linux VM using
+Run an ai agent TUI/CLI inside an isolated Linux VM terminal using
 [Apple container](https://github.com/apple/container).
 
-There is also a simple opencode plugin that shows whether opencode is running
-in the sandbox or directly on the host.
+| Tool                            | Description |
+| ------------------------------- | ----------- |
+| [opencode](https://opencode.ai) | ...         |
 
 ## Requirements
 
@@ -14,42 +15,46 @@ in the sandbox or directly on the host.
 
 ## Setup
 
-Build the image:
+Build the tool specified image:
 
 ```bash
-./build.sh            # build the image
-./build.sh --update   # rebuild without layer cache
-```
-
-Optional: Install the plugin:
-
-```bash
-mkdir -p ~/.config/opencode/plugins
-cp -R sandbox-indicator ~/.config/opencode/plugins/
+./build.sh <tool>            # build the image
+./build.sh <tool> --update   # rebuild without layer cache
 ```
 
 Make a everywhere available symlink for `run.sh`:
 
 ```bash
 # ~/bin must be in your PATH
-ln -s "$PWD/run.sh" ~/bin/opencode-sandbox
+ln -s "$PWD/run.sh" ~/bin/sandbox
 ```
 
 ## Usage
 
-Go to a project folder and run opencode in the sandbox with:
+Go to a project folder and run tool in the sandbox with:
 
 ```bash
-opencode-sandbox              # start opencode in the sandbox
-opencode-sandbox --continue   # arguments are passed through to opencode
+sandbox <tool>              # start tool in the sandbox
+sandbox <tool> --continue   # arguments are passed through to tool
 ```
 
-Or direkt with `/path/to/opencode-sandbox/run.sh`.
+Or direkt with `/path/to/ai-agent-sandbox/run.sh <tool>`.
 
 The script starts the container system if it is not running and stops it
 again afterwards, but only if it started it.
 
-## What gets mounted
+## Safety checks
+
+`run.sh` refuses to start if the current directory is:
+
+- your home directory or `/`
+- not a git repository
+
+## Tools
+
+### opencode
+
+#### Mounts
 
 | Host                              | Container                     | Mode       |
 | --------------------------------- | ----------------------------- | ---------- |
@@ -66,27 +71,20 @@ The following files must exist on the host or comment them out in `run.sh`:
 - `~/.config/opencode/opencode.container.json` (passed via `OPENCODE_CONFIG`)
 - `~/.secrets/omlx`
 
-## Safety checks
+#### Plugin: Sandbox indicator
 
-`run.sh` refuses to start if the current directory is:
+There is a simple opencode plugin that shows whether opencode is running
+in the sandbox or directly on the host.
 
-- your home directory or `/`
-- not a git repository
-
-## Sandbox indicator
-
-`run.sh` sets `OPENCODE_ENV=sandbox`. The plugin reads it and shows a footer
-status on the home screen:
+The opencode `run.sh` sets `OPENCODE_ENV=sandbox`. The plugin reads it and
+shows a footer status on the screen:
 
 - `Sandbox`: running inside the container
 - `No Sandbox`: running directly on the host
 
-## Files
+Optional: Install the plugin:
 
-| File                | Purpose                                   |
-| ------------------- | ----------------------------------------- |
-| `run.sh`            | start opencode in the sandbox             |
-| `build.sh`          | build the container image                 |
-| `lib.sh`            | shared helpers (container system, checks) |
-| `Dockerfile`        | image definition                          |
-| `sandbox-indicator` | opencode TUI plugin                       |
+```bash
+mkdir -p ~/.config/opencode/plugins
+cp -R sandbox-indicator ~/.config/opencode/plugins/
+```
