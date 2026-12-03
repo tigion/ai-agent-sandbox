@@ -3,6 +3,19 @@
 Run an AI agent TUI/CLI inside an isolated Linux VM terminal using [Apple
 container](https://github.com/apple/container).
 
+## Basic concept
+
+Isolate the AI agent from your host system by running it inside a Linux VM with
+Apple container. The workspace is mounted read-write into the container, so the
+agent can work directly on your project files without risking your host system.
+
+```bash
+container run --rm --interactive --tty \
+  --mount "type=bind,source=$PWD,target=/workspace" \
+  opencode-sandbox-image \
+  opencode
+```
+
 ## Features
 
 - Isolated Linux VM terminal.
