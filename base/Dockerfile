@@ -3,6 +3,10 @@ FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Terminal colors
+ENV TERM=xterm-256color
+ENV COLORTERM=truecolor
+
 # Tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
