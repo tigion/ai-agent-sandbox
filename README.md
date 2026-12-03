@@ -3,9 +3,22 @@
 Run an ai agent TUI/CLI inside an isolated Linux VM terminal using
 [Apple container](https://github.com/apple/container).
 
-| Tool                            | Description |
-| ------------------------------- | ----------- |
-| [opencode](https://opencode.ai) | ...         |
+## Features
+
+- Isolated Linux VM terminal
+- Mounts current directory read-write into the container
+- User specified: Mounts additional configs or extra data read-only
+  or read-write into the container
+- The script starts the container system if it is not running and stops it
+  again afterwards, but only if it started it.
+- Safety checks: refuses to start if the current directory is your home
+  directory or `/`, or not a git repository.
+
+### Tools
+
+| AI Agent                     | Description               |
+| ---------------------------- | ------------------------- |
+| [opencode](/tools/opencode/) | run OpenCode in a sandbox |
 
 ## Requirements
 
@@ -15,76 +28,36 @@ Run an ai agent TUI/CLI inside an isolated Linux VM terminal using
 
 ## Setup
 
-Build the tool specified image:
+1. Clone or download this repository.
 
-```bash
-./build.sh <tool>            # build the image
-./build.sh <tool> --update   # rebuild without layer cache
-```
+2. Create a symlink for `sandbox.sh`:
 
-Make a everywhere available symlink for `run.sh`:
+   ```bash
+   # ~/bin must be in your PATH
+   ln -s "$PWD/sandbox.sh" ~/bin/sandbox
+   ```
 
-```bash
-# ~/bin must be in your PATH
-ln -s "$PWD/run.sh" ~/bin/sandbox
-```
+3. Add a tool configuration under `tools/<tool>/`.
+
+   - Description follows later.
+
+4. Build the base and tool specified image:
+
+   ```bash
+   ./build.sh <tool>            # build the image
+   ./build.sh <tool> --update   # rebuild without layer cache
+   ```
+
+   - `--update` rebuilds the image to keep the sandbox up-to-date.
 
 ## Usage
 
-Go to a project folder and run tool in the sandbox with:
+Go to a project folder and run `sanbox <tool>` to start the tool in the
+sandbox. The current directory is mounted writable into the container.
 
 ```bash
 sandbox <tool>              # start tool in the sandbox
 sandbox <tool> --continue   # arguments are passed through to tool
 ```
 
-Or direkt with `/path/to/ai-agent-sandbox/run.sh <tool>`.
-
-The script starts the container system if it is not running and stops it
-again afterwards, but only if it started it.
-
-## Safety checks
-
-`run.sh` refuses to start if the current directory is:
-
-- your home directory or `/`
-- not a git repository
-
-## Tools
-
-### opencode
-
-#### Mounts
-
-| Host                              | Container                     | Mode       |
-| --------------------------------- | ----------------------------- | ---------- |
-| current directory                 | `/workspace`                  | read-write |
-| `~/.config/opencode`              | `/root/.config/opencode`      | read-only  |
-| `~/.local/share/opencode-sandbox` | `/root/.local/share/opencode` | read-write |
-| `~/.secrets/omlx`                 | `/root/.secrets/omlx`         | read-only  |
-
-The sandbox data directory is separate from the host's own opencode data, so
-sessions do not mix.
-
-The following files must exist on the host or comment them out in `run.sh`:
-
-- `~/.config/opencode/opencode.container.json` (passed via `OPENCODE_CONFIG`)
-- `~/.secrets/omlx`
-
-#### Plugin: Sandbox indicator
-
-There is a simple opencode plugin that shows whether opencode is running
-in the sandbox or directly on the host.
-
-The opencode `run.sh` sets `OPENCODE_ENV=sandbox`. The plugin reads it and
-shows a footer status on the screen:
-
-- `Sandbox`: running inside the container
-- `No Sandbox`: running directly on the host
-
-Optional: Install the plugin:
-
-```bash
-mkdir -p ~/.config/opencode/plugins
-cp -R sandbox-indicator ~/.config/opencode/plugins/
-```
+Or direkt with `/path/to/ai-agent-sandbox/sandbox.sh <tool>`.
