@@ -32,6 +32,7 @@ container run --rm --interactive --tty \
 | AI Agent                     | Description               |
 | ---------------------------- | ------------------------- |
 | [OpenCode](/tools/opencode/) | Run OpenCode in a sandbox |
+| [Pi](/tools/pi/)             | Run Pi in a sandbox       |
 
 ## Requirements
 
