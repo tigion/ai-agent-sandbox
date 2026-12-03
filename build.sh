@@ -9,6 +9,7 @@
 set -euo pipefail
 
 DIR=$(dirname "$(realpath "$0")")
+source "$DIR/lib/checks.sh"
 source "$DIR/lib/tool.sh"
 source "$DIR/lib/container.sh"
 
@@ -18,11 +19,9 @@ usage() {
 
 require_tool "${1:-}" && TOOL=$1
 
-if [[ ! -f "$DIR/tools/$TOOL/config.sh" ]]; then
-  echo "Error: 'tools/$TOOL/config.sh' not found." >&2
-  exit 1
-fi
-source "$DIR/tools/$TOOL/config.sh"
+TOOL_CONFIG="$DIR/tools/$TOOL/config.sh"
+require_file "$TOOL_CONFIG" "Tool config file"
+source "$TOOL_CONFIG"
 
 REBUILD=0
 if [[ "${2:-}" == "--update" ]]; then
@@ -30,16 +29,10 @@ if [[ "${2:-}" == "--update" ]]; then
 fi
 
 BASE_DOCKERFILE="$DIR/base/Dockerfile"
-if [[ ! -f "$BASE_DOCKERFILE" ]]; then
-  echo "Error: Base Dockerfile '$BASE_DOCKERFILE' not found." >&2
-  exit 1
-fi
+require_file "$BASE_DOCKERFILE" "Base Dockerfile"
 
 TOOL_DOCKERFILE="$DIR/tools/$TOOL/Dockerfile"
-if [[ ! -f "$TOOL_DOCKERFILE" ]]; then
-  echo "Error: Tool Dockerfile '$TOOL_DOCKERFILE' not found." >&2
-  exit 1
-fi
+require_file "$TOOL_DOCKERFILE" "Tool Dockerfile"
 
 BUILD_ARGS=()
 [[ "$REBUILD" == "1" ]] && BUILD_ARGS+=(--no-cache)

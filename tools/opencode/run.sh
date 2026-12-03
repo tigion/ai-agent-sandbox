@@ -9,6 +9,7 @@
 set -euo pipefail
 
 DIR=$(dirname "$(realpath "$0")")
+source "$DIR/../../lib/checks.sh"
 source "$DIR/../../lib/container.sh"
 source "$DIR/config.sh"
 
@@ -37,36 +38,11 @@ TARGET_DATA=$CONTAINER_HOME/.local/share/opencode
 SOURCE_SECRETS=$HOME/.secrets/omlx
 TARGET_SECRETS=$CONTAINER_HOME/.secrets/omlx
 
-# The workspace must not be the home directory or root directory.
-workspace=$(realpath "$SOURCE_WORKSPACE")
-if [[ "$workspace" == "$(realpath "$HOME")" || "$workspace" == "/" ]]; then
-  echo "Error: Refusing to mount '$workspace' as workspace." >&2
-  exit 1
-fi
-
-# The workspace must be a git repository.
-if [[ ! -e "$SOURCE_WORKSPACE/.git" ]]; then
-  echo "Error: '$SOURCE_WORKSPACE' is not a git repository." >&2
-  exit 1
-fi
-
-# The config directory must exist.
-if [[ ! -d "$SOURCE_CONFIG" ]]; then
-  echo "Error: Config directory '$SOURCE_CONFIG' does not exist." >&2
-  exit 1
-fi
-
-# The extra container config file must exist.
-if [[ ! -f "$SOURCE_CONTAINER_CONFIG" ]]; then
-  echo "Error: Config file '$SOURCE_CONTAINER_CONFIG' does not exist." >&2
-  exit 1
-fi
-
-# The secrets directory must exist.
-if [[ ! -d "$SOURCE_SECRETS" ]]; then
-  echo "Error: Secrets directory '$SOURCE_SECRETS' does not exist." >&2
-  exit 1
-fi
+require_safe_workspace "$SOURCE_WORKSPACE"
+require_git_repo "$SOURCE_WORKSPACE"
+require_dir "$SOURCE_CONFIG" "Config directory"
+require_file "$SOURCE_CONTAINER_CONFIG" "Container config file"
+require_dir "$SOURCE_SECRETS" "Secrets directory"
 
 # Create the data directory if it does not exist.
 mkdir -p "$SOURCE_DATA"
