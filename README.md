@@ -3,6 +3,10 @@
 Run an AI agent TUI/CLI inside an isolated Linux VM terminal using [Apple
 container](https://github.com/apple/container).
 
+> [!WARNING]
+> Work in progress and based of my personal needs. The sandbox is not yet fully
+> tested and may contain bugs. Use at your own risk.
+
 ## Basic concept
 
 Isolate the AI agent from your host system by running it inside a Linux VM with
