@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     jq \
     ripgrep \
+    fd-find \
+    && ln -s /usr/bin/fdfind /usr/local/bin/fd \
     && rm -rf /var/lib/apt/lists/*
 
 # Node.js
