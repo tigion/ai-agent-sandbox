@@ -28,8 +28,7 @@ TARGET_CONFIG=$CONTAINER_HOME/.pi-sandbox/agent
 SOURCE_SECRETS=$HOME/.secrets/omlx
 TARGET_SECRETS=$CONTAINER_HOME/.secrets/omlx
 
-require_safe_workspace "$SOURCE_WORKSPACE"
-require_git_repo "$SOURCE_WORKSPACE"
+require_workspace "$SOURCE_WORKSPACE"
 require_dir "$SOURCE_CONFIG" "Config directory"
 require_dir "$SOURCE_SECRETS" "Secrets directory"
 

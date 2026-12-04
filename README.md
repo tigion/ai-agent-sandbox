@@ -71,12 +71,26 @@ container run --rm --interactive --tty \
 
 ## Usage
 
-Navigate to a project folder and run `sandbox <tool>` to start the tool in the
-sandbox. The current directory is mounted read-write into the container.
-
 ```bash
-sandbox <tool>              # start tool in the sandbox
-sandbox <tool> --continue   # arguments are passed through to the tool
+sandbox [--no-git] <tool> [args...]
 ```
 
-Or run it directly via `/path/to/ai-agent-sandbox/sandbox.sh <tool>`.
+Run it from the root of a git repository, or pass `--no-git` for any other
+folder. The home directory and `/` are always refused.
+
+| Option     | Description                             |
+| ---------- | --------------------------------------- |
+| `--no-git` | Allow running outside a git repository. |
+
+Options go **before** the tool name; everything after it goes to the tool.
+
+Examples:
+
+```bash
+sandbox opencode              # start opencode in the sandbox
+sandbox opencode --continue   # pass arguments to opencode
+sandbox --no-git opencode     # allow a directory without .git
+```
+
+`sandbox` is the symlink to `sandbox.sh` from the setup step. Without it, use
+the full path: `/path/to/ai-agent-sandbox/sandbox.sh opencode`.
