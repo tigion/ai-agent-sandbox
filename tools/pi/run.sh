@@ -38,6 +38,7 @@ require_container_image "$TOOL_IMAGE"
 
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
+  --env APPLE_CONTAINER=1 \
   --env "PI_CODING_AGENT_DIR=$TARGET_CONFIG" \
   --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE" \
   --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG" \

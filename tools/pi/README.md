@@ -5,11 +5,12 @@ Run [Pi](https://pi.dev/) in an isolated Linux VM terminal using
 
 ## Files
 
-| File         | Description                                        |
-| ------------ | -------------------------------------------------- |
-| `config.sh`  | Sets the OpenCode container image name.            |
-| `Dockerfile` | Defines how the OpenCode container image is built. |
-| `run.sh`     | Launches `opencode` inside the sandbox container.  |
+| File                              | Description                                  |
+| --------------------------------- | -------------------------------------------- |
+| `config.sh`                       | Sets the Pi container image name.            |
+| `Dockerfile`                      | Defines how the Pi container image is built. |
+| `run.sh`                          | Launches `pi` inside the sandbox container.  |
+| `extensions/sandbox-indicator.ts` | Pi extension to show the sandbox status.     |
 
 ## Mounts
 
@@ -23,3 +24,23 @@ The following files must exist on the host (otherwise, comment them out in
 `run.sh`):
 
 - `~/.secrets/omlx`
+
+## Extension: Sandbox indicator
+
+This simple Pi extension shows whether Pi is running inside the sandbox or
+directly on the host.
+
+`run.sh` sets `APPLE_CONTAINER=1`. The extension reads this variable and
+displays the status in the prompt footer:
+
+- `Sandbox`: running inside the container (success)
+- `No Sandbox`: running directly on the host (warning)
+
+### Install the extension
+
+Copy the extension to the Pi extensions folder:
+
+```bash
+mkdir -p ~/.pi/agent/extensions
+cp -r extensions/sandbox-indicator.ts ~/.pi/agent/extensions/
+```
