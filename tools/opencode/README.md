@@ -5,12 +5,12 @@ Run [OpenCode](https://opencode.ai) v2 in an isolated Linux VM terminal using
 
 ## Files
 
-| File                 | Description                                        |
-| -------------------- | -------------------------------------------------- |
-| `config.sh`          | Sets the OpenCode container image name.            |
-| `Dockerfile`         | Defines how the OpenCode container image is built. |
-| `run.sh`             | Launches `opencode` inside the sandbox container.  |
-| `sandbox-indicator/` | OpenCode v2 plugin to show the sandbox status.     |
+| File                         | Description                                        |
+| ---------------------------- | -------------------------------------------------- |
+| `config.sh`                  | Sets the OpenCode container image name.            |
+| `Dockerfile`                 | Defines how the OpenCode container image is built. |
+| `run.sh`                     | Launches `opencode` inside the sandbox container.  |
+| `plugins/sandbox-indicator/` | OpenCode v2 plugin to show the sandbox status.     |
 
 ## Mounts
 
@@ -35,7 +35,7 @@ The following files must exist on the host (otherwise, comment them out in
 This simple OpenCode v2 plugin shows whether OpenCode is running inside the
 sandbox or directly on the host.
 
-`run.sh` sets `OPENCODE_ENV=sandbox`. The plugin reads this variable and
+`run.sh` sets `APPLE_CONTAINER=1`. The plugin reads this variable and
 displays the status in the prompt footer:
 
 - `Sandbox`: running inside the container (success)
@@ -47,5 +47,5 @@ Copy the plugin to the OpenCode v2 plugins folder:
 
 ```bash
 mkdir -p ~/.config/opencode/plugins
-cp -R sandbox-indicator ~/.config/opencode/plugins/
+cp -r plugins/sandbox-indicator ~/.config/opencode/plugins/
 ```

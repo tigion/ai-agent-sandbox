@@ -5,7 +5,7 @@
  * is set, "No Sandbox" (warning color) otherwise. The variable is set by
  * the sandbox launcher's `container run`; it is not provided by Apple.
  *
- * Install: copy the sandbox-indicator directory to
+ * Install: copy the sandbox-indicator directory with the tui.tsx file to
  * ~/.config/opencode/plugins/. Restart OpenCode.
  */
 
