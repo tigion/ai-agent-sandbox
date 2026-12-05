@@ -1,3 +1,14 @@
+/**
+ * Shows whether OpenCode runs inside an Apple container.
+ *
+ * Adds a prompt footer status: "Sandbox" (success color) when APPLE_CONTAINER=1
+ * is set, "No Sandbox" (warning color) otherwise. The variable is set by
+ * the sandbox launcher's `container run`; it is not provided by Apple.
+ *
+ * Install: copy the sandbox-indicator directory to
+ * ~/.config/opencode/plugins/. Restart OpenCode.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 
 const SANDBOXED = process.env.APPLE_CONTAINER === "1"
