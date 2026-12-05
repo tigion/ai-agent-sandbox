@@ -50,13 +50,25 @@ require_container_cli
 ensure_container_system
 require_container_image "$TOOL_IMAGE"
 
+mount_args=(
+  --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE"
+)
+
+# Mount .git read-only on top of the workspace to protect hooks and config.
+if [[ "${SANDBOX_PROTECT_GIT:-1}" == "1" ]] && is_git_repo "$SOURCE_WORKSPACE"; then
+  mount_args+=(--mount "type=bind,source=$SOURCE_WORKSPACE/.git,target=$TARGET_WORKSPACE/.git,readonly")
+fi
+
+mount_args+=(
+  --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG,readonly"
+  --mount "type=bind,source=$SOURCE_DATA,target=$TARGET_DATA"
+  --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly"
+)
+
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
   --env APPLE_CONTAINER=1 \
   --env "OPENCODE_CONFIG=$TARGET_CONTAINER_CONFIG" \
-  --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE" \
-  --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG,readonly" \
-  --mount "type=bind,source=$SOURCE_DATA,target=$TARGET_DATA" \
-  --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly" \
+  "${mount_args[@]}" \
   "$TOOL_IMAGE" \
   opencode "$@"

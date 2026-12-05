@@ -2,25 +2,44 @@
 
 # Launch a tool inside the sandbox container.
 #
-# Usage: ./sandbox.sh [--no-git] <tool> [args...]
-#   --no-git   Allow running outside a git repository.
-#   <tool>     The name of the tool to run.
-#   Any arguments are passed through to the tool.
+# Run with --help for usage information.
 
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 [--no-git] <tool> [args...]" >&2
+  echo "Usage: $(basename "$0") [options] <tool> [args...]"
+  echo ""
+  echo "Options:"
+  echo "  --no-git-check     Allow running outside a git repository."
+  echo "  --no-git-protect   Mount .git read-write (default: read-only)."
+  echo "  --help             Show this help message."
 }
 
 DIR=$(dirname "$(realpath "$0")")
 source "$DIR/lib/tool.sh"
 
-unset SANDBOX_REQUIRE_GIT
-if [[ "${1:-}" == "--no-git" ]]; then
-  export SANDBOX_REQUIRE_GIT=0
-  shift # Remove the --no-git flag from the arguments.
-fi
+export SANDBOX_REQUIRE_GIT=1
+export SANDBOX_PROTECT_GIT=1
+while [[ "${1:-}" == -* ]]; do
+  case "$1" in
+    --no-git-check)
+      SANDBOX_REQUIRE_GIT=0
+      ;;
+    --no-git-protect)
+      SANDBOX_PROTECT_GIT=0
+      ;;
+    --help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Error: Unknown option '$1'." >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
+  shift
+done
 
 require_tool "${1:-}" && TOOL=$1
 shift # Use only the remaining arguments for the tool.

@@ -20,7 +20,7 @@ CONTAINER_HOME=/root
 SOURCE_WORKSPACE=$PWD
 TARGET_WORKSPACE=/workspace
 
-# Config directory (host -> container). Mounted read-only.
+# Config directory (host -> container). Mounted read-write.
 SOURCE_CONFIG=$HOME/.pi-sandbox/agent
 TARGET_CONFIG=$CONTAINER_HOME/.pi-sandbox/agent
 
@@ -36,14 +36,24 @@ require_container_cli
 ensure_container_system
 require_container_image "$TOOL_IMAGE"
 
+mount_args=(
+  --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE"
+)
+
+# Mount .git read-only on top of the workspace to protect hooks and config.
+if [[ "${SANDBOX_PROTECT_GIT:-1}" == "1" ]] && is_git_repo "$SOURCE_WORKSPACE"; then
+  mount_args+=(--mount "type=bind,source=$SOURCE_WORKSPACE/.git,target=$TARGET_WORKSPACE/.git,readonly")
+fi
+
+mount_args+=(
+  --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG"
+  --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly"
+)
+
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
   --env APPLE_CONTAINER=1 \
   --env "PI_CODING_AGENT_DIR=$TARGET_CONFIG" \
-  --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE" \
-  --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG" \
-  --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly" \
+  "${mount_args[@]}" \
   "$TOOL_IMAGE" \
   pi "$@"
-
-# --env "PI_CODING_AGENT_SESSION_DIR=$TARGET_DATA/sessions" \
