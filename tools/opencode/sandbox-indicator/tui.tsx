@@ -1,6 +1,6 @@
 import { Plugin } from "@opencode/plugin/tui"
 
-const SANDBOXED = process.env.OPENCODE_ENV === "sandbox"
+const SANDBOXED = process.env.APPLE_CONTAINER === "1"
 
 const STATES = {
   sandbox: { icon: "\uf023", label: "Sandbox", tone: "success" },

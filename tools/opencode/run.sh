@@ -52,7 +52,7 @@ require_container_image "$TOOL_IMAGE"
 
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
-  --env OPENCODE_ENV=sandbox \
+  --env APPLE_CONTAINER=1 \
   --env "OPENCODE_CONFIG=$TARGET_CONTAINER_CONFIG" \
   --mount "type=bind,source=$SOURCE_WORKSPACE,target=$TARGET_WORKSPACE" \
   --mount "type=bind,source=$SOURCE_CONFIG,target=$TARGET_CONFIG,readonly" \

@@ -1,5 +1,6 @@
 {
   "name": "opencode-sandbox-indicator",
+  "version": "0.1.0",
   "type": "module",
   "exports": {
     "./tui": "./tui.tsx"
