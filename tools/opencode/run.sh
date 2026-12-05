@@ -13,6 +13,9 @@ source "$DIR/../../lib/checks.sh"
 source "$DIR/../../lib/container.sh"
 source "$DIR/config.sh"
 
+# Command to run inside the container.
+TOOL_CMD=opencode
+
 # Home directory inside the container.
 CONTAINER_HOME=/root
 
@@ -65,10 +68,18 @@ mount_args+=(
   --mount "type=bind,source=$SOURCE_SECRETS,target=$TARGET_SECRETS,readonly"
 )
 
+# Run tool or an interactive shell inside the container.
+if [[ "${SANDBOX_RUN_TOOL:-1}" == "1" ]]; then
+  command=("$TOOL_CMD" "$@")
+else
+  echo "Skipping $TOOL_CMD call because --shell was specified."
+  command=(bash)
+fi
+
 # Run the container with the specified environment variables and mounts.
 container run --rm -it \
   --env APPLE_CONTAINER=1 \
   --env "OPENCODE_CONFIG=$TARGET_CONTAINER_CONFIG" \
   "${mount_args[@]}" \
   "$TOOL_IMAGE" \
-  opencode "$@"
+  "${command[@]}"

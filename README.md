@@ -98,11 +98,12 @@ sandbox [options] <tool> [args...]
 Run it from the root of a git repository, or pass `--no-git-check` for any other
 folder. The home directory and `/` are always refused.
 
-| Option             | Description                                   |
-| ------------------ | --------------------------------------------- |
-| `--no-git-check`   | Allow running outside a git repository.       |
-| `--no-git-protect` | Mount `.git` read-write (default: read-only). |
-| `--help`           | Show usage information.                       |
+| Option             | Description                                     |
+| ------------------ | ----------------------------------------------- |
+| `--shell`          | Start an interactive shell instead of the tool. |
+| `--no-git-check`   | Allow running outside a git repository.         |
+| `--no-git-protect` | Mount `.git` read-write (default: read-only).   |
+| `--help`           | Show usage information.                         |
 
 Options go **before** the tool name; everything after it goes to the tool.
 

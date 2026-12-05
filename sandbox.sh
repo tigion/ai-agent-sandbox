@@ -10,6 +10,7 @@ usage() {
   echo "Usage: $(basename "$0") [options] <tool> [args...]"
   echo ""
   echo "Options:"
+  echo "  --shell            Start an interactive shell instead of the tool."
   echo "  --no-git-check     Allow running outside a git repository."
   echo "  --no-git-protect   Mount .git read-write (default: read-only)."
   echo "  --help             Show this help message."
@@ -20,6 +21,7 @@ source "$DIR/lib/tool.sh"
 
 export SANDBOX_REQUIRE_GIT=1
 export SANDBOX_PROTECT_GIT=1
+export SANDBOX_RUN_TOOL=1
 while [[ "${1:-}" == -* ]]; do
   case "$1" in
     --no-git-check)
@@ -27,6 +29,9 @@ while [[ "${1:-}" == -* ]]; do
       ;;
     --no-git-protect)
       SANDBOX_PROTECT_GIT=0
+      ;;
+    --shell)
+      SANDBOX_RUN_TOOL=0
       ;;
     --help)
       usage
