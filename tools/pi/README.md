@@ -1,7 +1,7 @@
 # Pi TUI
 
 Run [Pi](https://pi.dev/) in an isolated Linux VM terminal using
-[Apple container](https://github.com).
+[Apple container](https://github.com/apple/container).
 
 ## Files
 

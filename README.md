@@ -6,6 +6,10 @@ container](https://github.com/apple/container).
 > [!WARNING]
 > Work in progress and based of my personal needs. The sandbox is not yet fully
 > tested and may contain bugs. Use at your own risk.
+>
+> The workspace is mounted read-write, so the agent can modify or delete
+> project files including the `.git/` directory. The sandbox does **not**
+> protect against deleting the project or manipulating git history.
 
 ## Basic concept
 
@@ -30,6 +34,8 @@ container run --rm --interactive --tty \
   afterward (only if started by the script).
 - Safety checks: refuses to start if the current directory is your home
   directory, `/`, or not a Git repository.
+- Full network access inside the container (needed for package installs, API
+  calls, etc.). No network isolation is applied.
 
 ### Tools
 

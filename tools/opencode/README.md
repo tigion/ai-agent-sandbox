@@ -1,7 +1,7 @@
 # OpenCode TUI
 
 Run [OpenCode](https://opencode.ai) v2 in an isolated Linux VM terminal using
-[Apple container](https://github.com).
+[Apple container](https://github.com/apple/container).
 
 ## Files
 

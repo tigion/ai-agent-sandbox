@@ -1,2 +1,2 @@
-# Image built from tools/opencode/Dockerfile
+# Image built from tools/pi/Dockerfile
 TOOL_IMAGE=localhost/ai-agent-sandbox/pi:latest
