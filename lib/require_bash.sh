@@ -1,3 +1,6 @@
+# vim: ft=bash
+# shellcheck shell=bash
+
 # Exits with an error unless the current Bash version is at least 4.4.
 require_bash_4_4() {
   local major=${BASH_VERSINFO[0]:-0} minor=${BASH_VERSINFO[1]:-0}

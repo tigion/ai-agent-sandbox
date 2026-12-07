@@ -1,3 +1,6 @@
+# vim: ft=bash
+# shellcheck shell=bash
+
 # Returns a unique name for the sessions directory of a given workspace.
 get_workspace_sessions_name() {
   local workspace_real

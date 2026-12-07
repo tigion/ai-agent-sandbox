@@ -1,3 +1,6 @@
+# vim: ft=bash
+# shellcheck shell=bash
+
 BASE_IMAGE="localhost/ai-agent-sandbox/base:latest"
 TMP_DIRS=()
 

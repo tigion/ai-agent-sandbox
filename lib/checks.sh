@@ -1,3 +1,6 @@
+# vim: ft=bash
+# shellcheck shell=bash
+
 # Exits with an error unless the directory exists.
 require_dir() {
   if [[ ! -d "$1" ]]; then

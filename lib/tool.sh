@@ -1,3 +1,6 @@
+# vim: ft=bash
+# shellcheck shell=bash
+
 # Exits with an error unless $1 names an existing directory in tools/.
 require_tool() {
   local tool=${1:-}
