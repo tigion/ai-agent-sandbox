@@ -1,6 +1,7 @@
 # vim: ft=bash
 # shellcheck shell=bash
 
+# shellcheck disable=SC2034
 BASE_IMAGE="localhost/ai-agent-sandbox/base:latest"
 TMP_DIRS=()
 

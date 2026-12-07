@@ -22,6 +22,7 @@ require_tool "${1:-}" && TOOL=$1
 
 TOOL_CONFIG="$DIR/tools/$TOOL/config.sh"
 require_file "$TOOL_CONFIG" "Tool config file"
+# shellcheck source=/dev/null
 source "$TOOL_CONFIG"
 
 REBUILD=0
