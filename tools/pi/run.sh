@@ -34,7 +34,7 @@ TARGET_CONFIG=$CONTAINER_HOME/.pi-agent
 # One session directory per workspace, outside of the host sessions directory.
 # This prevents the sandbox from seeing other sessions.
 WS_SESSION_NAME=$(get_workspace_sessions_name "$SOURCE_WORKSPACE")
-SOURCE_SESSIONS=$HOME/.pi/sessions-sandbox/$WS_SESSION_NAME
+SOURCE_SESSIONS=$HOME/.pi/agent/sessions-sandbox/$WS_SESSION_NAME
 TARGET_SESSIONS=$CONTAINER_HOME/.pi-agent/sessions
 mkdir -p "$SOURCE_SESSIONS"
 
