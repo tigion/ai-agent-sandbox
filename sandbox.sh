@@ -17,6 +17,7 @@ usage() {
 }
 
 DIR=$(dirname "$(realpath "$0")")
+source "$DIR/lib/require_bash.sh" # Must be sourced first
 source "$DIR/lib/tool.sh"
 
 export SANDBOX_REQUIRE_GIT=1

@@ -9,6 +9,7 @@
 set -euo pipefail
 
 DIR=$(dirname "$(realpath "$0")")
+source "$DIR/../../lib/require_bash.sh" # Must be sourced first
 source "$DIR/../../lib/checks.sh"
 source "$DIR/../../lib/container.sh"
 source "$DIR/../../lib/run.sh"
