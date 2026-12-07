@@ -1,4 +1,5 @@
 BASE_IMAGE="localhost/ai-agent-sandbox/base:latest"
+TMP_DIRS=()
 
 is_started=0
 
@@ -49,6 +50,7 @@ require_container_image() {
 
 cleanup() {
   stop_container_system
+  rm -rf "${TMP_DIRS[@]}"
 }
 
 trap cleanup EXIT

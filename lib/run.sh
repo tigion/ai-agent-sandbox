@@ -17,6 +17,8 @@ create_temporary_config() {
 
   SOURCE_CONFIG_TMP=$(mktemp -d)
 
+  TMP_DIRS+=("$SOURCE_CONFIG_TMP")
+
   local item
   for item in "$@"; do
     if [[ -e "$src/$item" ]]; then
