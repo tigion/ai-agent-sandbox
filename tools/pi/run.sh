@@ -67,6 +67,7 @@ CONFIG_ITEMS=(
   extensions
   models.json
   prompts
+  skills
   settings.json
 )
 create_temporary_config "$SOURCE_CONFIG" "${CONFIG_ITEMS[@]}"
