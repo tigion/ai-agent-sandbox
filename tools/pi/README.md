@@ -14,11 +14,17 @@ Run [Pi](https://pi.dev/) in an isolated Linux VM terminal using
 
 ## Mounts
 
-| Host                  | Container                 | Mode       |
-| --------------------- | ------------------------- | ---------- |
-| Current directory     | `/workspace`              | read-write |
-| `~/.pi-sandbox/agent` | `/root/.pi-sandbox/agent` | read-write |
-| `~/.secrets/omlx`     | `/root/.secrets/omlx`     | read-only  |
+| Host                                                       | Container                  | Mode       |
+| ---------------------------------------------------------- | -------------------------- | ---------- |
+| Current directory                                          | `/workspace`               | read-write |
+| Temp copy of `~/.pi/agent` (auth, extensions, models, ...) | `/root/.pi-agent`          | read-write |
+| `~/.pi/agent/sessions-sandbox/<workspace-session-name>`    | `/root/.pi-agent/sessions` | read-write |
+| `~/.secrets/omlx`                                          | `/root/.secrets/omlx`      | read-only  |
+
+The config directory is copied to a temporary location so that Pi has a
+writable config inside the container without modifying the host config.
+The sessions directory is isolated per workspace to prevent cross-project
+session leakage.
 
 The following files must exist on the host (otherwise, comment them out in
 `run.sh`):

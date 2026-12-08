@@ -14,15 +14,15 @@ Run [OpenCode](https://opencode.ai) v2 in an isolated Linux VM terminal using
 
 ## Mounts
 
-| Host                              | Container                     | Mode       |
-| --------------------------------- | ----------------------------- | ---------- |
-| Current directory                 | `/workspace`                  | read-write |
-| `~/.config/opencode`              | `/root/.config/opencode`      | read-only  |
-| `~/.local/share/opencode-sandbox` | `/root/.local/share/opencode` | read-write |
-| `~/.secrets/omlx`                 | `/root/.secrets/omlx`         | read-only  |
+| Host                                                       | Container                     | Mode       |
+| ---------------------------------------------------------- | ----------------------------- | ---------- |
+| Current directory                                          | `/workspace`                  | read-write |
+| `~/.config/opencode`                                       | `/root/.config/opencode`      | read-only  |
+| `~/.local/share/opencode-sandbox/<workspace-session-name>` | `/root/.local/share/opencode` | read-write |
+| `~/.secrets/omlx`                                          | `/root/.secrets/omlx`         | read-only  |
 
-The sandbox data directory is separate from the host's own OpenCode data, so
-sessions do not mix.
+The sandbox data directory is separate from the host's own OpenCode data and
+isolated per workspace, so sessions do not mix across projects.
 
 The following files must exist on the host (otherwise, comment them out in
 `run.sh`):
