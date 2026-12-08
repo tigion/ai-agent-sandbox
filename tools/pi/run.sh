@@ -63,6 +63,7 @@ require_container_image "$TOOL_IMAGE"
 # container, so that Pi can reach the model servers running on the host.
 
 CONFIG_ITEMS=(
+  AGENTS.md
   auth.json
   extensions
   models.json
